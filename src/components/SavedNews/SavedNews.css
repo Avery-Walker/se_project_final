@@ -1,0 +1,134 @@
+.saved-news {
+  background-color: white;
+  min-height: 100vh;
+  padding: 60px 20px;
+}
+
+.saved-news__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.saved-news__header {
+  margin-bottom: 60px;
+}
+
+.saved-news__title {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: #333;
+}
+
+.saved-news__subtitle {
+  font-size: 16px;
+  color: #666;
+  margin: 0 0 12px 0;
+  opacity: 1;
+}
+
+.saved-news__keywords {
+  font-size: 14px;
+  color: #999;
+  margin: 0;
+}
+
+.saved-news__keywords strong {
+  color: #333;
+  font-weight: 500;
+}
+
+.saved-news__empty {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.saved-news__empty p {
+  font-size: 16px;
+  color: #999;
+  margin: 0;
+}
+
+/* Grid layout for articles - same as ArticlesList */
+.saved-news__articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .saved-news {
+    padding: 40px 16px;
+  }
+
+  .saved-news__container {
+    max-width: 100%;
+  }
+
+  .saved-news__header {
+    margin-bottom: 40px;
+  }
+
+  .saved-news__title {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .saved-news__subtitle {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .saved-news__keywords {
+    font-size: 12px;
+  }
+
+  .saved-news__articles-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .saved-news__empty {
+    padding: 60px 16px;
+  }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+  .saved-news {
+    padding: 32px 12px;
+  }
+
+  .saved-news__header {
+    margin-bottom: 32px;
+  }
+
+  .saved-news__title {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .saved-news__subtitle {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .saved-news__keywords {
+    font-size: 11px;
+  }
+
+  .saved-news__articles-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .saved-news__empty {
+    padding: 50px 12px;
+  }
+
+  .saved-news__empty p {
+    font-size: 14px;
+  }
+}
