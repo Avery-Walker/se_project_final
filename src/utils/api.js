@@ -14,7 +14,7 @@ export const searchArticles = async (query, useMockData = true) => {
         const filtered = MOCK_ARTICLES.filter(
           (article) =>
             article.title.toLowerCase().includes(query.toLowerCase()) ||
-            article.description.toLowerCase().includes(query.toLowerCase())
+            article.description.toLowerCase().includes(query.toLowerCase()),
         );
         resolve(filtered);
       }, 800); // Simulate network delay
@@ -30,7 +30,7 @@ export const searchArticles = async (query, useMockData = true) => {
     const toDate = new Date().toISOString().split("T")[0];
 
     const url = `${newsApiBaseUrl}?q=${encodeURIComponent(
-      query
+      query,
     )}&from=${fromDate}&to=${toDate}&pageSize=100&apiKey=${NEWS_API_KEY}`;
 
     const response = await fetch(url);
@@ -58,7 +58,7 @@ export const searchArticles = async (query, useMockData = true) => {
  * @param {string} password
  * @returns {Promise<Object>} - User data with token
  */
-export const loginUser = async (email, password) => {
+export const loginUser = async (email) => {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve({
@@ -108,7 +108,7 @@ export const saveArticle = async (article) => {
  * @param {string} articleUrl
  * @returns {Promise<boolean>} - Success status
  */
-export const deleteArticle = async (articleUrl) => {
+export const deleteArticle = async () => {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve(true);

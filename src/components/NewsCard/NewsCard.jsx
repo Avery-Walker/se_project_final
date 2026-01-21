@@ -1,7 +1,7 @@
 import "./NewsCard.css";
+import PropTypes from "prop-types";
 
 function NewsCard({ article, isSaved, onSaveClick, isLoggedIn }) {
-  // Format date to match Figma design (e.g., "January 14, 2024")
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
@@ -66,5 +66,22 @@ function NewsCard({ article, isSaved, onSaveClick, isLoggedIn }) {
     </div>
   );
 }
+
+NewsCard.propTypes = {
+  article: PropTypes.shape({
+    urlToImage: PropTypes.string,
+    title: PropTypes.string.isRequired,
+    description: PropTypes.string,
+    publishedAt: PropTypes.string.isRequired,
+    source: PropTypes.shape({
+      name: PropTypes.string,
+    }),
+    url: PropTypes.string,
+  }).isRequired,
+  isSaved: PropTypes.bool.isRequired,
+  onSaveClick: PropTypes.func.isRequired,
+  isLoggedIn: PropTypes.bool.isRequired,
+};
+
 
 export default NewsCard;

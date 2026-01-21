@@ -1,5 +1,6 @@
 import "./SuccessMessage.css";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
+import PropTypes from "prop-types";
 
 function SuccessMessage({ isOpen, onClose, onSignInClick }) {
   return (
@@ -19,5 +20,11 @@ function SuccessMessage({ isOpen, onClose, onSignInClick }) {
     </ModalWithForm>
   );
 }
+
+SuccessMessage.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  onSignInClick: PropTypes.func.isRequired,
+};
 
 export default SuccessMessage;

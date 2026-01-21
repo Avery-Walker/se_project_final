@@ -1,5 +1,6 @@
 import "./Navigation.css";
 import { NavLink } from "react-router-dom";
+import PropTypes from "prop-types";
 
 function Navigation({ isLoggedIn, onLoginClick, onLogout }) {
   return (
@@ -34,5 +35,11 @@ function Navigation({ isLoggedIn, onLoginClick, onLogout }) {
     </nav>
   );
 }
+
+Navigation.propTypes = {
+  isLoggedIn: PropTypes.bool.isRequired,
+  onLoginClick: PropTypes.func.isRequired,
+  onLogout: PropTypes.func.isRequired,
+};
 
 export default Navigation;

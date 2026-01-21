@@ -1,5 +1,6 @@
 import "./ModalWithForm.css";
 import { useEffect } from "react";
+import PropTypes from "prop-types";
 
 function ModalWithForm({
   isOpen,
@@ -42,10 +43,19 @@ function ModalWithForm({
           ✕
         </button>
         <h2 className="modal__title">{title}</h2>
-        {children}
+        <form className="modal__content">{children}</form>
       </div>
     </div>
   );
 }
+
+ModalWithForm.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  title: PropTypes.string.isRequired,
+  onClose: PropTypes.func.isRequired,
+  children: PropTypes.node.isRequired,
+  buttonText: PropTypes.string,
+  isLoading: PropTypes.bool,
+};
 
 export default ModalWithForm;

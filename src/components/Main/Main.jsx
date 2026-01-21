@@ -3,6 +3,7 @@ import SearchForm from "../SearchForm/SearchForm";
 import About from "../About/About";
 import ArticlesList from "../ArticlesList/ArticlesList";
 import Preloader from "../Preloader/Preloader";
+import PropTypes from "prop-types";
 
 function Main({
   onSearch,
@@ -17,17 +18,21 @@ function Main({
     <>
       <main className="main">
         <div className="main__overlay">
-          <h1 className="main__title">What's going on in the world?</h1>
-          <p className="main__subtitle">
-            Find the latest news on any topic and save them in your personal
-            account.
-          </p>
-          <SearchForm onSearch={onSearch} />
+          <div className="main__content">
+            <h1 className="main__title">What&apos;s going on in the world?</h1>
+            <p className="main__subtitle">
+              Find the latest news on any topic and save them in your personal
+              account.
+            </p>
+
+            <div className="main__search">
+              <SearchForm onSearch={onSearch} />
+            </div>
+          </div>
         </div>
       </main>
       <About />
 
-      {/* Search Results Section */}
       {(searchArticles.length > 0 || searchError || isLoading) && (
         <section className="results">
           <div className="results__container">
@@ -61,5 +66,15 @@ function Main({
     </>
   );
 }
+
+Main.propTypes = {
+  onSearch: PropTypes.func.isRequired,
+  searchArticles: PropTypes.arrayOf(PropTypes.object).isRequired,
+  searchError: PropTypes.string,
+  isLoading: PropTypes.bool.isRequired,
+  isLoggedIn: PropTypes.bool.isRequired,
+  savedArticles: PropTypes.arrayOf(PropTypes.object).isRequired,
+  onSaveArticle: PropTypes.func.isRequired,
+};
 
 export default Main;

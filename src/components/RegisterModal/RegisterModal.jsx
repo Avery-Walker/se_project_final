@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 import { validateSignupForm } from "../../utils/validation";
+import PropTypes from "prop-types";
 
 function RegisterModal({ isOpen, onClose, onSignupSuccess, onSwitchToLogin }) {
   const [email, setEmail] = useState("");
@@ -113,5 +114,12 @@ function RegisterModal({ isOpen, onClose, onSignupSuccess, onSwitchToLogin }) {
     </ModalWithForm>
   );
 }
+
+RegisterModal.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  onSignupSuccess: PropTypes.func.isRequired,
+  onSwitchToLogin: PropTypes.func.isRequired,
+};
 
 export default RegisterModal;

@@ -1,5 +1,6 @@
 import "./SearchForm.css";
 import { useState } from "react";
+import PropTypes from "prop-types";
 
 function SearchForm({ onSearch }) {
   const [searchInput, setSearchInput] = useState("");
@@ -36,5 +37,10 @@ function SearchForm({ onSearch }) {
     </>
   );
 }
+
+SearchForm.propTypes = {
+  onSearch: PropTypes.func.isRequired,
+};
+
 
 export default SearchForm;

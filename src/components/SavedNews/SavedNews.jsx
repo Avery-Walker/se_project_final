@@ -1,12 +1,12 @@
 import "./SavedNews.css";
 import ArticlesList from "../ArticlesList/ArticlesList";
+import PropTypes from "prop-types";
+
 
 function SavedNews({ savedArticles, isLoggedIn, onSaveArticle }) {
-  // Get unique keywords from saved articles
   const getKeywords = () => {
     const keywords = new Set();
     savedArticles.forEach((article) => {
-      // Extract keywords from title
       const words = article.title
         .toLowerCase()
         .split(/\s+/)
@@ -54,5 +54,12 @@ function SavedNews({ savedArticles, isLoggedIn, onSaveArticle }) {
     </main>
   );
 }
+
+SavedNews.propTypes = {
+  savedArticles: PropTypes.arrayOf(PropTypes.object).isRequired,
+  isLoggedIn: PropTypes.bool.isRequired,
+  onSaveArticle: PropTypes.func.isRequired,
+};
+
 
 export default SavedNews;

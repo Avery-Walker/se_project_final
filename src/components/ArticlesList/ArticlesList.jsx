@@ -1,6 +1,7 @@
 import "./ArticlesList.css";
 import NewsCard from "../NewsCard/NewsCard";
 import { useState } from "react";
+import PropTypes from "prop-types";
 
 function ArticlesList({ articles, isLoggedIn, savedArticles, onSaveArticle }) {
   const [visibleCount, setVisibleCount] = useState(3);
@@ -15,7 +16,7 @@ function ArticlesList({ articles, isLoggedIn, savedArticles, onSaveArticle }) {
   const isSaved = (article) => {
     return savedArticles.some(
       (saved) =>
-        saved.url === article.url && saved.publishedAt === article.publishedAt
+        saved.url === article.url && saved.publishedAt === article.publishedAt,
     );
   };
 
@@ -45,5 +46,11 @@ function ArticlesList({ articles, isLoggedIn, savedArticles, onSaveArticle }) {
     </section>
   );
 }
+ArticlesList.propTypes = {
+  articles: PropTypes.arrayOf(PropTypes.object).isRequired,
+  isLoggedIn: PropTypes.bool.isRequired,
+  savedArticles: PropTypes.arrayOf(PropTypes.object).isRequired,
+  onSaveArticle: PropTypes.func.isRequired,
+};
 
 export default ArticlesList;

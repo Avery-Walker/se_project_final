@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 import { validateLoginForm } from "../../utils/validation";
+import PropTypes from "prop-types";
 
 function LoginModal({ isOpen, onClose, onLoginSuccess, onSwitchToSignup }) {
   const [email, setEmail] = useState("");
@@ -21,9 +22,7 @@ function LoginModal({ isOpen, onClose, onLoginSuccess, onSwitchToSignup }) {
     setErrors({});
     setIsLoading(true);
 
-    // Simulate API call
     setTimeout(() => {
-      // Check for dummy credentials
       if (email === "example@test.com" && password === "password") {
         onLoginSuccess();
         resetForm();
@@ -98,5 +97,12 @@ function LoginModal({ isOpen, onClose, onLoginSuccess, onSwitchToSignup }) {
     </ModalWithForm>
   );
 }
+
+LoginModal.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  onLoginSuccess: PropTypes.func.isRequired,
+  onSwitchToSignup: PropTypes.func.isRequired,
+};
 
 export default LoginModal;

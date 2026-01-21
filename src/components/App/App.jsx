@@ -27,8 +27,8 @@ function App() {
     setSearchResults([]);
 
     try {
-      // Using real News API
-      const results = await searchArticles(query, false);
+      // Using mock data for development
+      const results = await searchArticles(query, true);
 
       if (results.length === 0) {
         setSearchError("Nothing found");
@@ -37,7 +37,7 @@ function App() {
       }
     } catch (error) {
       setSearchError(
-        "Sorry, something went wrong during the request. Please try again later."
+        "Sorry, something went wrong during the request. Please try again later.",
       );
       console.error("Search error:", error);
     } finally {
@@ -47,14 +47,13 @@ function App() {
 
   const handleSaveArticle = (article) => {
     if (!isLoggedIn) {
-      // In real app, this would trigger login modal
-      alert("Please sign in to save articles");
+      setShowLoginModal(true);
       return;
     }
 
     const isSaved = savedArticles.some(
       (saved) =>
-        saved.url === article.url && saved.publishedAt === article.publishedAt
+        saved.url === article.url && saved.publishedAt === article.publishedAt,
     );
 
     if (isSaved) {
@@ -64,8 +63,8 @@ function App() {
             !(
               saved.url === article.url &&
               saved.publishedAt === article.publishedAt
-            )
-        )
+            ),
+        ),
       );
     } else {
       setSavedArticles([...savedArticles, article]);

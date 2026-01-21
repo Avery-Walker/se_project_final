@@ -15,9 +15,12 @@
 }
 
 .header__logo {
+  font-family: "Roboto Slab", Georgia, serif;
   color: white;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0px;
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
