@@ -45,7 +45,8 @@ NewsExplorer is a modern web application that allows users to discover, search, 
 
 ## Links
 
-[Repository](link-to-repository)
+[Repository](https://github.com/Avery-Walker/se_project_final)
+[GithubPages] (https://avery-walker.github.io/se_project_final/)
 
 ## Future Enhancements
 

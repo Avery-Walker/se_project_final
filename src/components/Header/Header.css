@@ -12,6 +12,9 @@
   justify-content: space-between;
   align-items: center;
   border-bottom: rgba(255, 255, 255, 0.2) solid 1px;
+  max-width: 1200px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .header__logo {
@@ -29,6 +32,15 @@
   opacity: 0.8;
 }
 
+.header__menu-button {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+
 /* Tablet (768px and below) */
 @media (max-width: 768px) {
   .header__container {
@@ -37,6 +49,25 @@
 
   .header__logo {
     font-size: 18px;
+  }
+
+  .header__menu-button {
+    display: block;
+  }
+
+  .header__nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background-color: #1a1b22;
+    display: none;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .header__nav_open {
+    display: flex;
   }
 }
 

@@ -25,13 +25,20 @@ function ArticlesList({ articles, isLoggedIn, savedArticles, onSaveArticle }) {
       <div className="articles__container">
         <div className="articles__grid">
           {visibleArticles.map((article, idx) => (
-            <NewsCard
+            <a
               key={`${article.url}-${idx}`}
-              article={article}
-              isSaved={isSaved(article)}
-              onSaveClick={onSaveArticle}
-              isLoggedIn={isLoggedIn}
-            />
+              href={article.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="articles__card-link"
+            >
+              <NewsCard
+                article={article}
+                isSaved={isSaved(article)}
+                onSaveClick={onSaveArticle}
+                isLoggedIn={isLoggedIn}
+              />
+            </a>
           ))}
         </div>
 
@@ -46,6 +53,7 @@ function ArticlesList({ articles, isLoggedIn, savedArticles, onSaveArticle }) {
     </section>
   );
 }
+
 ArticlesList.propTypes = {
   articles: PropTypes.arrayOf(PropTypes.object).isRequired,
   isLoggedIn: PropTypes.bool.isRequired,

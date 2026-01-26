@@ -14,6 +14,9 @@ function Main({
   savedArticles,
   onSaveArticle,
 }) {
+  const shouldShowResults =
+    isLoading || searchError || searchArticles.length > 0;
+
   return (
     <>
       <main className="main">
@@ -25,15 +28,12 @@ function Main({
               account.
             </p>
 
-            <div className="main__search">
-              <SearchForm onSearch={onSearch} />
-            </div>
+            <SearchForm onSearch={onSearch} />
           </div>
         </div>
       </main>
-      <About />
 
-      {(searchArticles.length > 0 || searchError || isLoading) && (
+      {shouldShowResults && (
         <section className="results">
           <div className="results__container">
             {isLoading && <Preloader />}
@@ -63,6 +63,8 @@ function Main({
           </div>
         </section>
       )}
+
+      <About />
     </>
   );
 }

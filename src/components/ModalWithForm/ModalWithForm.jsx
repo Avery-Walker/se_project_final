@@ -2,14 +2,7 @@ import "./ModalWithForm.css";
 import { useEffect } from "react";
 import PropTypes from "prop-types";
 
-function ModalWithForm({
-  isOpen,
-  title,
-  onClose,
-  children,
-  buttonText = "Submit",
-  isLoading = false,
-}) {
+function ModalWithForm({ isOpen, title, onClose, children }) {
   useEffect(() => {
     const handleEscape = (e) => {
       if (e.key === "Escape" && isOpen) {
@@ -54,8 +47,6 @@ ModalWithForm.propTypes = {
   title: PropTypes.string.isRequired,
   onClose: PropTypes.func.isRequired,
   children: PropTypes.node.isRequired,
-  buttonText: PropTypes.string,
-  isLoading: PropTypes.bool,
 };
 
 export default ModalWithForm;

@@ -6,7 +6,7 @@ import { newsApiBaseUrl, NEWS_API_KEY, MOCK_ARTICLES } from "./constants";
  * @param {boolean} useMockData - Use mock data instead of real API (for development)
  * @returns {Promise<Array>} - Array of articles
  */
-export const searchArticles = async (query, useMockData = true) => {
+export const searchArticles = async (query, useMockData = false) => {
   // Use mock data for development
   if (useMockData) {
     return new Promise((resolve) => {

@@ -12,7 +12,9 @@ import SuccessMessage from "../SuccessMessage/SuccessMessage";
 import { Routes, Route, Navigate } from "react-router-dom";
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    localStorage.getItem("loggedIn") === "true",
+  );
   const [searchResults, setSearchResults] = useState([]);
   const [savedArticles, setSavedArticles] = useState([]);
   const [searchError, setSearchError] = useState("");
@@ -27,8 +29,7 @@ function App() {
     setSearchResults([]);
 
     try {
-      // Using mock data for development
-      const results = await searchArticles(query, true);
+      const results = await searchArticles(query);
 
       if (results.length === 0) {
         setSearchError("Nothing found");
@@ -76,7 +77,10 @@ function App() {
       <Header
         isLoggedIn={isLoggedIn}
         onLoginClick={() => setShowLoginModal(true)}
-        onLogout={() => setIsLoggedIn(false)}
+        onLogout={() => {
+          localStorage.removeItem("loggedIn");
+          setIsLoggedIn(false);
+        }}
       />
       <Routes>
         <Route
@@ -117,6 +121,7 @@ function App() {
         isOpen={showLoginModal}
         onClose={() => setShowLoginModal(false)}
         onLoginSuccess={() => {
+          localStorage.setItem("loggedIn", "true");
           setIsLoggedIn(true);
           setShowLoginModal(false);
         }}

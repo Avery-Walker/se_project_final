@@ -1,18 +1,39 @@
 .articles {
-  background-color: white;
+  background-color: #fff;
   padding: 60px 20px;
 }
 
 .articles__container {
   max-width: 1200px;
   margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.articles__card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  min-width: 0;
+}
+
+.articles__card-link:focus-visible {
+  outline: 2px solid #2f71e5;
+  outline-offset: 4px;
+  border-radius: 16px;
 }
 
 .articles__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-bottom: 40px;
+}
+
+.articles__card-link:hover {
+  transform: translateY(-1px);
+  transition: transform 0.15s ease;
 }
 
 .articles__more-wrapper {
@@ -21,68 +42,49 @@
 }
 
 .articles__more-btn {
-  background-color: transparent;
-  border: 2px solid #2f71e5;
-  color: #2f71e5;
-  padding: 12px 32px;
-  border-radius: 4px;
-  font-size: 16px;
+  background-color: #fff;
+  border: none;
+  color: #1a1b22;
+  padding: 16px 32px;
+  border-radius: 80px;
+  font-size: 18px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition:
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
   font-weight: 500;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
 }
 
 .articles__more-btn:hover {
-  background-color: #2f71e5;
-  color: white;
+  opacity: 0.85;
 }
 
-.articles__nothing-found {
-  text-align: center;
-  padding: 60px 20px;
-  font-size: 18px;
-  color: #333;
+.articles__more-btn:focus-visible {
+  outline: 2px solid #2f71e5;
+  outline-offset: 4px;
 }
 
-.articles__error {
-  text-align: center;
-  padding: 60px 20px;
-  font-size: 16px;
-  color: #ff6b6b;
-}
-
-/* Tablet (768px and below) */
 @media (max-width: 768px) {
   .articles {
     padding: 40px 16px;
   }
 
   .articles__grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
     margin-bottom: 32px;
   }
 
   .articles__more-btn {
-    padding: 10px 28px;
-    font-size: 14px;
-  }
-
-  .articles__nothing-found {
-    padding: 40px 16px;
+    padding: 14px 28px;
     font-size: 16px;
-  }
-
-  .articles__error {
-    padding: 40px 16px;
-    font-size: 14px;
   }
 }
 
-/* Mobile (480px and below) */
 @media (max-width: 480px) {
   .articles {
-    padding: 32px 12px;
+    padding: 32px 16px;
   }
 
   .articles__grid {
@@ -92,17 +94,9 @@
   }
 
   .articles__more-btn {
-    padding: 8px 24px;
-    font-size: 13px;
-  }
-
-  .articles__nothing-found {
-    padding: 32px 12px;
-    font-size: 14px;
-  }
-
-  .articles__error {
-    padding: 32px 12px;
-    font-size: 12px;
+    width: 100%;
+    max-width: 288px;
+    padding: 14px 24px;
+    font-size: 16px;
   }
 }

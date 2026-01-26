@@ -206,3 +206,43 @@
     font-size: 12px;
   }
 }
+
+@media (max-width: 480px) {
+  .modal {
+    padding: 20px 16px;
+    max-width: 100%;
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .modal__close {
+    top: 12px;
+    right: 12px;
+    font-size: 24px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .modal__title {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .modal__form {
+    gap: 12px;
+  }
+
+  .modal__input {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .modal__button {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .modal__footer {
+    font-size: 12px;
+  }
+}
