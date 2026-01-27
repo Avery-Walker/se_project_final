@@ -1,0 +1,26 @@
+.success-message {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.success-message__title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 24px 0;
+  color: #333;
+}
+
+.success-message__link {
+  background: none;
+  border: none;
+  color: #2f71e5;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+  transition: text-decoration 0.2s ease;
+}
+
+.success-message__link:hover {
+  text-decoration: underline;
+}
